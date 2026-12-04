@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+    <title>Registro de Contactos | Tabla Dinámica</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS v5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+
+    <style>
+        :root {
+            --accent-petroleo: #189AB4;
+            --accent-petroleo-hover: #12798E;
+            --accent-petroleo-suave: #E6F6F9;
+            --gray-950: #0F1115;
+            --gray-900: #181B20;
+            --gray-800: #262B33;
+            --gray-700: #3A414D;
+            --gray-300: #CBD2D9;
+            --gray-200: #E4E7EB;
+            --gray-100: #F4F6F8;
+            --gray-50: #F9FAFB;
+        }
+
+        body {
+            background-color: var(--gray-100);
+            color: var(--gray-900);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra superior oscura con acento cian petróleo */
+        .navbar-custom {
+            background-color: var(--gray-950);
+            border-bottom: 2px solid var(--accent-petroleo);
+            box-shadow: 0 4px 16px rgba(15, 17, 21, 0.14);
+        }
+
+        .navbar-custom .nav-link {
+            color: var(--gray-200);
+            font-weight: 500;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--accent-petroleo);
+        }
+
+        /* Tarjeta contenedora en tonos grises */
+        .tabla-panel {
+            background-color: var(--gray-50);
+            border: 1px solid var(--gray-300);
+            border-radius: 16px;
+            box-shadow: 0 14px 34px rgba(15, 17, 21, 0.08);
+            overflow: hidden;
+        }
+
+        .tabla-panel-header {
+            background-color: var(--gray-800);
+            color: #ffffff;
+            padding: 1rem 1.5rem;
+            border-bottom: 2px solid var(--accent-petroleo);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badge-acento {
+            background-color: var(--accent-petroleo-suave);
+            color: var(--accent-petroleo-hover);
+            border: 1px solid rgba(24, 154, 180, 0.45);
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+        }
+
+        /* Cabecera de tabla negra con títulos en blanco */
+        .tabla-elegante thead th {
+            background-color: #0B0D10 !important;
+            color: #FFFFFF !important;
+            border-color: var(--gray-700) !important;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            padding: 0.85rem 0.9rem;
+            white-space: nowrap;
+        }
+
+        .tabla-elegante tbody td {
+            border-color: var(--gray-300) !important;
+            background-color: var(--gray-50);
+            padding: 0.75rem;
+            vertical-align: middle;
+        }
+
+        /* Inputs en escala de grises con foco cian petróleo */
+        .tabla-elegante .form-control {
+            background-color: #FFFFFF;
+            color: var(--gray-950);
+            border: 1.5px solid var(--gray-300);
+            border-radius: 8px;
+            padding: 0.5rem 0.7rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tabla-elegante .form-control:hover {
+            border-color: var(--gray-700);
+        }
+
+        .tabla-elegante .form-control:focus {
+            background-color: #FFFFFF;
+            color: var(--gray-950);
+            border-color: var(--accent-petroleo);
+            box-shadow: 0 0 0 0.22rem rgba(24, 154, 180, 0.22);
+        }
+
+        /* Botón principal Registrar con acento cian petróleo */
+        .btn-registrar-acento {
+            background-color: var(--accent-petroleo);
+            color: #FFFFFF;
+            border: 1.5px solid var(--accent-petroleo);
+            font-weight: 600;
+            padding: 0.55rem 1.35rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(24, 154, 180, 0.24);
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-registrar-acento:hover,
+        .btn-registrar-acento:focus {
+            background-color: var(--accent-petroleo-hover);
+            color: #FFFFFF;
+            border-color: var(--accent-petroleo-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(24, 154, 180, 0.30);
+        }
+
+        /* Botón secundario Borrar en gris sobrio */
+        .btn-borrar-gris {
+            background-color: var(--gray-700);
+            color: #FFFFFF;
+            border: 1.5px solid var(--gray-800);
+            font-weight: 600;
+            padding: 0.55rem 1.25rem;
+            border-radius: 10px;
+            transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+        }
+
+        .btn-borrar-gris:hover,
+        .btn-borrar-gris:focus {
+            background-color: var(--gray-900);
+            color: var(--accent-petroleo-suave);
+            border-color: var(--gray-950);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand navbar-dark navbar-custom px-3">
+            <div class="nav navbar-nav align-items-center gap-2">
+                <a class="nav-item nav-link active d-inline-flex align-items-center" href="tabla32.php" aria-current="page" title="Herramientas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-hammer" viewBox="0 0 16 16">
+                        <path
+                            d="M9.972 2.508a.5.5 0 0 0-.16-.556l-.178-.129a5 5 0 0 0-2.076-.783C6.215.862 4.504 1.229 2.84 3.133H1.786a.5.5 0 0 0-.354.147L.146 4.567a.5.5 0 0 0 0 .706l2.571 2.579a.5.5 0 0 0 .708 0l1.286-1.29a.5.5 0 0 0 .146-.353V5.57l8.387 8.873A.5.5 0 0 0 14 14.5l1.5-1.5a.5.5 0 0 0 .017-.689l-9.129-8.63c.747-.456 1.772-.839 3.112-.839a.5.5 0 0 0 .472-.334" />
+                    </svg>
+                    <span class="visually-hidden">(current)</span>
+                </a>
+                <a class="nav-item nav-link" href="tabla1.html">Home</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1">
+        <div class="container my-5 py-3">
+            <div class="tabla-panel">
+                <div class="tabla-panel-header">
+                    <span class="fw-semibold">Alta de Registro</span>
+                    <span class="badge-acento">Tabla 03</span>
+                </div>
+
+                <div class="p-3 p-md-4">
+                    <form action="conexion.php" method="post">
+                        <div class="table-responsive">
+                            <table class="table table-bordered tabla-elegante align-middle mb-4">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Nombre</th>
+                                        <th scope="col">Apellido</th>
+                                        <th scope="col">Teléfono</th>
+                                        <th scope="col">Correo</th>
+                                        <th scope="col">Dirección</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <input type="text" class="form-control" name="nombre" id=""
+                                                aria-describedby="helpId" placeholder="Nombre" />
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" name="apellido" id=""
+                                                aria-describedby="helpId" placeholder="Apellido" />
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" name="telefono" id=""
+                                                aria-describedby="helpId" placeholder="Teléfono" />
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" name="correo" id=""
+                                                aria-describedby="helpId" placeholder="Correo" />
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" name="direccion" id=""
+                                                aria-describedby="helpId" placeholder="Dirección" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <button type="submit" class="btn btn-registrar-acento d-inline-flex align-items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-pencil-square" viewBox="0 0 16 16">
+                                    <path
+                                        d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z" />
+                                    <path fill-rule="evenodd"
+                                        d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z" />
+                                </svg>&nbsp;Registrar
+                            </button>
+
+                            <button type="reset" class="btn btn-borrar-gris d-inline-flex align-items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-trash-fill" viewBox="0 0 16 16">
+                                    <path
+                                        d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0" />
+                                </svg>&nbsp;Borrar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <!-- place footer here -->
+    </footer>
+
+    <!-- Bootstrap JavaScript Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
